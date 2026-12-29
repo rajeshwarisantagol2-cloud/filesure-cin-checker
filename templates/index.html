@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileSure | CIN Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">F</div>
+        <span>FileSure</span>
+    </div>
+    <span class="nav-label">CIN CHECKER</span>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">BUSINESS INTELLIGENCE TOOL</span>
+        <h1>Know your company.<br><span>Verify every detail.</span></h1>
+        <p>Validate Indian Company Identification Numbers and LLP Identification Numbers in seconds.</p>
+    </section>
+
+    <section class="checker-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Identifier checker</h2>
+                <p>Enter one or more CINs or LLPINs, one per line.</p>
+            </div>
+            <span class="format-tag">BULK VALIDATION</span>
+        </div>
+
+        <label for="identifierInput">CIN / LLPIN NUMBERS</label>
+
+        <textarea
+            id="identifierInput"
+            placeholder="L17110MH1973PLC019786&#10;AAA-1234"
+            spellcheck="false"
+        ></textarea>
+
+        <div class="input-help">
+            <span>One identifier per line · Maximum 500</span>
+            <button id="sampleBtn" class="text-button" type="button">
+                Load sample data
+            </button>
+        </div>
+
+        <div class="actions">
+            <button id="validateBtn" class="primary-btn" type="button">
+                Validate identifiers →
+            </button>
+            <button id="clearBtn" class="secondary-btn" type="button">
+                Clear
+            </button>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    </section>
+
+    <section id="resultsSection" hidden>
+
+        <div class="results-heading">
+    <div>
+        <h2>Validation results</h2>
+        <p>Review the details of each identifier.</p>
+    </div>
+
+    <button id="exportBtn" class="primary-btn" type="button">
+        Download CSV ↓
+    </button>
+</div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <span>Total identifiers</span>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Valid</span>
+                <strong id="validCount" class="green">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Invalid</span>
+                <strong id="invalidCount" class="red">0</strong>
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Identifier</th>
+                        <th>Entity</th>
+                        <th>Status</th>
+                        <th>Listing</th>
+                        <th>State</th>
+                        <th>Year</th>
+                        <th>Company type</th>
+                        <th>Errors / Warnings</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultsContainer"></tbody>
+            </table>
+        </div>
+
+        <p class="disclaimer">
+            Format validation does not confirm official MCA registration
+            or current company status.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 FileSure CIN Checker · Business information made simpler.</p>
+</footer>
+
+</body>
+</html>
